@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackTuner 計測画面（デモ）</title>
+<meta name="description" content="TrackTuner の計測画面の動き（デモ）">
+<style>
+  * { box-sizing:border-box; }
+  :root { --red:#e3120b; --ink:#111; --sub:#555; --bg:#fff; --line:#e5e5e5; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f2f2f2; --sub:#aaa; --bg:#111; --line:#333; } }
+  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:28px 16px 40px; text-align:center; }
+  h1 { font-size:28px; margin:0 0 4px; }
+  h1 .t { color:var(--red); }
+  .lead { color:var(--sub); margin:0 0 16px; font-size:16px; }
+  video { width:100%; border-radius:10px; background:#000; display:block; }
+  .note { color:var(--sub); font-size:13px; margin:8px 0 24px; }
+  ul { text-align:left; margin:0 auto 24px; padding-left:1.2em; max-width:520px; line-height:1.7; }
+  a.btn { display:block; max-width:420px; margin:12px auto; padding:16px; border-radius:12px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:700; font-size:18px; }
+  a.btn.main { background:var(--red); border-color:var(--red); color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="t">Track</span>Tuner</h1>
+  <p class="lead">スマホ1つで、ラップタイム。計測画面の動き</p>
+  <video src="run.mp4" poster="poster.jpg" controls playsinline muted preload="metadata"></video>
+  <p class="note">※画面の動きを見せるための見本の数字です</p>
+  <ul>
+    <li>走行中は、今の周のタイムが流れます</li>
+    <li>区間を通るたびに上のランプが進みます</li>
+    <li>1周ごとにラップタイムが点滅して出ます</li>
+    <li>ベストを更新すると BEST LAP が出ます</li>
+  </ul>
+  <a class="btn main" id="ios" href="#">iPhone（App Store）</a>
+  <a class="btn" id="android" href="#">Android（Google Play）</a>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var ct = (q.get('ct') || 'demo').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+  document.getElementById('ios').href = 'https://apps.apple.com/jp/app/apple-store/id6767684904?pt=128881502&mt=8&ct=' + ct;
+  document.getElementById('android').href = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct;
+  if (/Android/.test(navigator.userAgent)) {
+    document.getElementById('ios').classList.remove('main');
+    document.getElementById('android').classList.add('main');
+  }
+</script>
+</body>
+</html>

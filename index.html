@@ -33,6 +33,7 @@
   <p>トラックチューナー</p>
   <a class="btn" id="ios" href="#">iPhone（App Store）</a>
   <span class="soon" id="android">Android（Google Play）まもなく公開</span>
+  <a class="btn" href="demo/">計測画面の動画を見る</a>
 </main>
 <script>
   // QR から来た人を、端末に合わせてストアへ送る。リンクの行き先はここだけで変えられる（ステッカーは刷り直さなくてよい）。
@@ -41,7 +42,7 @@
   var IOS = 'https://apps.apple.com/jp/app/apple-store/id6767684904?pt=128881502&mt=8&ct=' + ct;
   // Android は「まもなく公開」と出す（2026-10-27 開発者）。
   // 一般公開したら ANDROID に 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct を入れると、Android の人を直接 Play へ送る（名刺は刷り直さなくてよい）。
-  var ANDROID = '';
+  var ANDROID = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct; // 12/5 Android 製品版の公開（12/1）に合わせて Play へ送る
   document.getElementById('ios').href = IOS;
   if (ANDROID) {
     var a = document.getElementById('android');
