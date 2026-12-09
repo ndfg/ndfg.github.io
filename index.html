@@ -25,6 +25,11 @@
   .and li b { display:block; font-size:15px; margin-bottom:6px; }
   .and a.btn { margin:0; font-size:16px; text-align:center; }
   .and.main { border-color:var(--red); }
+  a.thumb { display:block; position:relative; margin:20px 0 6px; border-radius:12px; overflow:hidden; border:1px solid var(--line); text-decoration:none; }
+  a.thumb img { width:100%; display:block; }
+  a.thumb .play { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(227,18,11,.92); }
+  a.thumb .play:after { content:""; position:absolute; left:25px; top:19px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #fff; }
+  .cap { font-size:14px; color:var(--sub); margin:0; }
 </style>
 </head>
 <body>
@@ -33,7 +38,8 @@
   <p>トラックチューナー</p>
   <a class="btn" id="ios" href="#">iPhone（App Store）</a>
   <span class="soon" id="android">Android（Google Play）まもなく公開</span>
-  <a class="btn" href="demo/">計測画面の動画を見る</a>
+  <a class="thumb" id="demo" href="demo/"><img src="demo/poster.jpg" alt="計測画面の動画"><span class="play"></span></a>
+  <p class="cap">計測画面の動画（音が出ます）</p>
 </main>
 <script>
   // QR から来た人を、端末に合わせてストアへ送る。リンクの行き先はここだけで変えられる（ステッカーは刷り直さなくてよい）。
@@ -44,6 +50,7 @@
   // 一般公開したら ANDROID に 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct を入れると、Android の人を直接 Play へ送る（名刺は刷り直さなくてよい）。
   var ANDROID = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct; // 12/5 Android 製品版の公開（12/1）に合わせて Play へ送る
   document.getElementById('ios').href = IOS;
+  document.getElementById('demo').href = 'demo/?ct=' + ct;
   if (ANDROID) {
     var a = document.getElementById('android');
     a.outerHTML = '<a class="btn" id="android" href="' + ANDROID + '">Android（Google Play）</a>';
