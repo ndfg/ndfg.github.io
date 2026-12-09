@@ -3,63 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TrackTuner</title>
-<meta name="description" content="TrackTuner トラックチューナー">
+<title>TrackTuner トラックチューナー</title>
+<meta name="description" content="ラップタイマーアプリ・トラックチューナー">
 <style>
   * { box-sizing:border-box; }
-  :root { --red:#e3120b; --ink:#111; --sub:#555; --bg:#fff; --line:#e5e5e5; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#f2f2f2; --sub:#aaa; --bg:#111; --line:#333; } }
-  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
-  main { max-width:420px; margin:0 auto; padding:48px 16px; text-align:center; }
-  h1 { font-size:34px; margin:0 0 8px; letter-spacing:.5px; }
-  h1 .t { color:var(--red); }
-  p { color:var(--sub); margin:0 0 32px; }
-  a.btn { display:block; padding:16px; margin:12px 0; border-radius:12px; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-weight:700; font-size:18px; }
-  a.btn.main { background:var(--red); border-color:var(--red); color:#fff; }
-  .soon { display:block; padding:16px; margin:12px 0; border-radius:12px; border:1px dashed var(--line); color:var(--sub); font-size:16px; }
-  .and { text-align:left; margin-top:28px; padding:16px; border:1px solid var(--line); border-radius:12px; }
-  .and h2 { font-size:18px; margin:0 0 6px; }
-  .and .note { font-size:14px; margin:0 0 12px; }
-  .and ol { margin:0; padding-left:0; list-style:none; }
-  .and li { margin:0 0 14px; }
-  .and li b { display:block; font-size:15px; margin-bottom:6px; }
-  .and a.btn { margin:0; font-size:16px; text-align:center; }
-  .and.main { border-color:var(--red); }
-  a.thumb { display:block; position:relative; margin:20px 0 6px; border-radius:12px; overflow:hidden; border:1px solid var(--line); text-decoration:none; }
+  html,body { margin:0; background:#000; color:#fff; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  main { max-width:460px; margin:0 auto; padding:44px 18px 40px; text-align:center; }
+  .icon { width:132px; height:132px; border-radius:23%; display:block; margin:0 auto 22px; }
+  h1 { font-size:54px; line-height:1; margin:0 0 10px; color:#f5c518; font-weight:800; letter-spacing:.5px; }
+  .sub { font-size:19px; font-weight:800; margin:0 0 30px; letter-spacing:.5px; }
+  .badges { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; }
+  .badges a { display:block; }
+  .badges .ap { height:52px; display:block; }
+  .badges .gp { height:58px; display:block; }
+  a.thumb { display:block; position:relative; margin:36px 0 8px; border-radius:12px; overflow:hidden; border:1px solid #333; }
   a.thumb img { width:100%; display:block; }
   a.thumb .play { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(227,18,11,.92); }
   a.thumb .play:after { content:""; position:absolute; left:25px; top:19px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #fff; }
-  .cap { font-size:14px; color:var(--sub); margin:0; }
+  .cap { font-size:14px; color:#aaa; margin:0; }
 </style>
 </head>
 <body>
 <main>
-  <h1><span class="t">Track</span>Tuner</h1>
-  <p>トラックチューナー</p>
-  <a class="btn" id="ios" href="#">iPhone（App Store）</a>
-  <span class="soon" id="android">Android（Google Play）まもなく公開</span>
+  <img class="icon" src="img/icon.png" alt="TrackTuner のアイコン">
+  <h1>TrackTuner</h1>
+  <p class="sub">ラップタイマーアプリ・トラックチューナー</p>
+  <div class="badges">
+    <a id="ios" href="#"><img class="ap" src="img/apple-appstore.svg" alt="App Store からダウンロード"></a>
+    <a id="android" href="#"><img class="gp" src="img/play-ja.png" alt="Google Play で手に入れよう"></a>
+  </div>
   <a class="thumb" id="demo" href="demo/"><img src="demo/poster.jpg" alt="計測画面の動画"><span class="play"></span></a>
   <p class="cap">計測画面の動画（音が出ます）</p>
 </main>
 <script>
-  // QR から来た人を、端末に合わせてストアへ送る。リンクの行き先はここだけで変えられる（ステッカーは刷り直さなくてよい）。
+  // 名刺・ステッカーの QR の行き先。リンクの行き先はここだけで変えられる（刷り直さなくてよい）。
+  // 12/9 開発者「名刺qrから最初のページはこうして欲しい／したに動画サムネをおくこと」＝自動でストアへ飛ばさず、このページを見せる。
   var q = new URLSearchParams(location.search);
   var ct = (q.get('ct') || 'sticker').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
-  var IOS = 'https://apps.apple.com/jp/app/apple-store/id6767684904?pt=128881502&mt=8&ct=' + ct;
-  // Android は「まもなく公開」と出す（2026-10-27 開発者）。
-  // 一般公開したら ANDROID に 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct を入れると、Android の人を直接 Play へ送る（名刺は刷り直さなくてよい）。
-  var ANDROID = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct; // 12/5 Android 製品版の公開（12/1）に合わせて Play へ送る
-  document.getElementById('ios').href = IOS;
+  document.getElementById('ios').href = 'https://apps.apple.com/jp/app/apple-store/id6767684904?pt=128881502&mt=8&ct=' + ct;
+  document.getElementById('android').href = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct;
   document.getElementById('demo').href = 'demo/?ct=' + ct;
-  if (ANDROID) {
-    var a = document.getElementById('android');
-    a.outerHTML = '<a class="btn" id="android" href="' + ANDROID + '">Android（Google Play）</a>';
-  }
-  var ua = navigator.userAgent;
-  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  var isAndroid = /Android/.test(ua);
-  if (isIOS) { document.getElementById('ios').classList.add('main'); location.replace(IOS); }
-  else if (isAndroid && ANDROID) { location.replace(ANDROID); }
 </script>
 </body>
 </html>
