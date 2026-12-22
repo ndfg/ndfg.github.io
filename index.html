@@ -28,6 +28,7 @@
   a.thumb img { width:100%; display:block; }
   a.thumb .play { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(227,18,11,.92); }
   a.thumb .play:after { content:""; position:absolute; left:25px; top:19px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #fff; }
+  video.vid { width:100%; display:block; margin:36px 0 8px; border-radius:12px; border:1px solid #333; background:#000; }
   .cap { font-size:14px; color:#aaa; margin:0; }
   .note { font-size:12px; color:#aaa; margin:-20px 0 26px; line-height:1.5; }
   .howto { text-align:left; margin:34px auto 0; max-width:360px; font-size:15px; line-height:1.7; }
@@ -53,7 +54,7 @@
     <a id="ios" href="#"><img class="ap" src="img/apple-appstore.svg" alt="App Store からダウンロード"></a>
     <a id="android" href="#"><img class="gp" src="img/play-ja.png" alt="Google Play で手に入れよう"></a>
   </div>
-  <a class="thumb" id="demo" href="demo/"><img src="demo/poster.jpg" alt="計測画面の動画"><span class="play"></span></a>
+  <video class="vid" src="demo/run.mp4" poster="demo/poster.jpg" controls playsinline preload="none"></video>
   <p class="cap">計測画面の動画（音が出ます）</p>
   <div class="howto">
     <h2>使い方</h2>
@@ -75,7 +76,6 @@
   var ct = (q.get('ct') || 'sticker').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
   document.getElementById('ios').href = 'https://apps.apple.com/jp/app/apple-store/id6767684904?pt=128881502&mt=8&ct=' + ct;
   document.getElementById('android').href = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&referrer=utm_source%3D' + ct;
-  document.getElementById('demo').href = 'demo/?ct=' + ct;
 </script>
 </body>
 </html>
