@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrackTuner: GPS Lap Timer</title>
+<meta name="description" content="Pemasa lap litar untuk motosikal dan kereta — guna telefon sahaja. Percuma 30 hari. Tiada caj automatik selepas tempoh percuma tamat.">
+<meta property="og:title" content="TrackTuner: GPS Lap Timer">
+<meta property="og:description" content="Pemasa lap litar untuk motosikal dan kereta — guna telefon sahaja. Percuma 30 hari. Tiada caj automatik selepas tempoh percuma tamat.">
+<meta property="og:image" content="https://ndfg.github.io/my/poster.png">
+<meta property="og:url" content="https://ndfg.github.io/my/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:#000; color:#fff; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  main { max-width:460px; margin:0 auto; padding:44px 18px 40px; text-align:center; }
+  .icon { width:132px; height:132px; border-radius:23%; display:block; margin:0 auto 22px; }
+  h1 { font-size:54px; line-height:1; margin:0 0 10px; color:#f5c518; font-weight:800; letter-spacing:.5px; }
+  .sub { font-size:min(19px, 4.5vw); white-space:nowrap; font-weight:800; margin:0 0 30px; }
+  .points { list-style:none; margin:0 0 28px; padding:0; font-size:min(17px, 4.3vw); font-weight:700; line-height:1.7; }
+  .points li { white-space:nowrap; }
+  .points .em { color:#f5c518; }
+  .badges { display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; }
+  .badges a { display:block; }
+  .badges .ap { height:52px; display:block; }
+  .badges .gp { height:58px; display:block; }
+  a.thumb { display:block; position:relative; margin:36px 0 8px; border-radius:12px; overflow:hidden; border:1px solid #333; }
+  a.thumb img { width:100%; display:block; }
+  a.thumb .play { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(227,18,11,.92); }
+  a.thumb .play:after { content:""; position:absolute; left:25px; top:19px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #fff; }
+  video.vid { width:100%; display:block; margin:36px 0 8px; border-radius:12px; border:1px solid #333; background:#000; }
+  .cap { font-size:14px; color:#aaa; margin:0; }
+  .note { font-size:12px; color:#aaa; margin:-20px 0 26px; line-height:1.5; }
+  .howto { text-align:left; margin:34px auto 0; max-width:360px; font-size:15px; line-height:1.7; }
+  .howto h2 { font-size:16px; color:#f5c518; margin:0 0 6px; text-align:center; }
+  .howto ol { margin:0; padding-left:1.4em; }
+  footer { margin-top:34px; font-size:12px; color:#888; line-height:1.8; }
+  footer a { color:#aaa; }
+  .sub { white-space:normal; } .points li { white-space:normal; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="img/icon.png" alt="TrackTuner">
+  <h1>TrackTuner</h1>
+  <p class="sub">Pemasa lap litar</p>
+  <ul class="points">
+    <li class="em">Percuma 30 hari</li>
+    <li>Bermula dari sesi pertama. Tiada caj automatik selepas tempoh percuma tamat.</li>
+    <li class="em">Beza purata ~0.05 saat/lap*</li>
+  </ul>
+  <p class="note">*Semua ujian kami Nov–Dis 2026: purata beza sekitar 0.05 saat setiap lap</p>
+  <div class="badges">
+    <a id="ios" href="#"><img class="ap" src="img/appstore.svg" alt="Muat turun di App Store"></a>
+    <a id="android" href="#"><img class="gp" src="img/play.png" alt="Dapatkan di Google Play"></a>
+  </div>
+  <video class="vid" src="run.mp4" poster="poster.png" controls playsinline preload="none"></video>
+  <p class="cap">Video skrin catatan masa (ada bunyi)</p>
+  <div class="howto">
+    <h2>Cara guna</h2>
+    <ol>
+      <li>Pasang aplikasi dan daftar litar anda</li>
+      <li>Lukis sendiri garisan penamat pada peta</li>
+      <li>Pasang telefon dan terus turun ke litar. Setiap masa lap dan setting anda disimpan</li>
+    </ol>
+  </div>
+  <footer>
+    Dikendalikan oleh pembangun TrackTuner<br>
+    <a href="https://docs.google.com/document/d/e/2PACX-1vTkGGAgIAzzAmh7rR0V4DPZJ5hZs53exMUQCNgQEk5ID3TNo2IuGoc_V6QfuKtOsYiBE-VMOv1M3WhX/pub">Dasar Privasi</a>
+  </footer>
+</main>
+<script>
+  // 海外の X 広告のボタンの行き先（my）。広告を出している間はこのページを変えない。目印は出し先ごとに ?ct= で替える。
+  var q = new URLSearchParams(location.search);
+  var ct = (q.get('ct') || 'x-my-2601').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
+  document.getElementById('ios').href = 'https://apps.apple.com/my/app/apple-store/id6767684904?pt=128881502&mt=8&ct=' + ct;
+  document.getElementById('android').href = 'https://play.google.com/store/apps/details?id=com.ndfg.tracktuner&hl=ms&gl=MY&referrer=utm_source%3D' + ct;
+</script>
+</body>
+</html>
