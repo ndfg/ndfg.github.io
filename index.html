@@ -24,6 +24,12 @@
   a.thumb .play { position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(227,18,11,.92); }
   a.thumb .play:after { content:""; position:absolute; left:25px; top:19px; border-style:solid; border-width:13px 0 13px 21px; border-color:transparent transparent transparent #fff; }
   .cap { font-size:14px; color:#aaa; margin:0; }
+  .note { font-size:12px; color:#aaa; margin:-20px 0 26px; line-height:1.5; }
+  .howto { text-align:left; margin:34px auto 0; max-width:360px; font-size:15px; line-height:1.7; }
+  .howto h2 { font-size:16px; color:#f5c518; margin:0 0 6px; text-align:center; }
+  .howto ol { margin:0; padding-left:1.4em; }
+  footer { margin-top:34px; font-size:12px; color:#888; line-height:1.8; }
+  footer a { color:#aaa; }
 </style>
 </head>
 <body>
@@ -32,19 +38,33 @@
   <h1>TrackTuner</h1>
   <p class="sub">ラップタイマーアプリ・トラックチューナー</p>
   <ul class="points">
-    <li class="em">スマホだけで、公式計測に迫る精度</li>
-    <li>30日無料・勝手に課金されません</li>
+    <li class="em">公式計時との差は1周ごとに平均0.05秒前後※</li>
+    <li>30日無料（初めて計測した日から）</li>
+    <li>期間が終わっても、勝手に課金されません</li>
     <li>料金：月額1,000円・今日だけ500円</li>
   </ul>
+  <p class="note">※開発者の実走で、スマホのタイムと公式計時を1周ずつ比べた平均（2026年12月）</p>
   <div class="badges">
     <a id="ios" href="#"><img class="ap" src="img/apple-appstore.svg" alt="App Store からダウンロード"></a>
     <a id="android" href="#"><img class="gp" src="img/play-ja.png" alt="Google Play で手に入れよう"></a>
   </div>
   <a class="thumb" id="demo" href="demo/"><img src="demo/poster.jpg" alt="計測画面の動画"><span class="play"></span></a>
   <p class="cap">計測画面の動画（音が出ます）</p>
+  <div class="howto">
+    <h2>使い方</h2>
+    <ol>
+      <li>アプリを入れて、走るコースを登録します</li>
+      <li>地図の上で、スタートの線を自分で引きます</li>
+      <li>スマホを付けて走るだけ。1周ごとのタイムとセッティングが残ります</li>
+    </ol>
+  </div>
+  <footer>
+    運営：TrackTuner 開発者<br>
+    <a href="https://docs.google.com/document/d/e/2PACX-1vTkGGAgIAzzAmh7rR0V4DPZJ5hZs53exMUQCNgQEk5ID3TNo2IuGoc_V6QfuKtOsYiBE-VMOv1M3WhX/pub">プライバシーポリシー</a>
+  </footer>
 </main>
 <script>
-  // 名刺・ステッカーの QR の行き先。リンクの行き先はここだけで変えられる（刷り直さなくてよい）。
+  // 名刺・ステッカー・X 広告のボタンの行き先。広告を出している間はこのページを変えない（X の決まり）。
   // 12/9 開発者「名刺qrから最初のページはこうして欲しい／したに動画サムネをおくこと」＝自動でストアへ飛ばさず、このページを見せる。
   var q = new URLSearchParams(location.search);
   var ct = (q.get('ct') || 'sticker').replace(/[^a-z0-9-]/gi, '').slice(0, 40);
